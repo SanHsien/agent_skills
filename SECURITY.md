@@ -1,0 +1,3 @@
+# Security Policy
+
+若發現本 fork 的維護腳本、workflow 或文件存在安全風險，請透過 GitHub Security Advisories 私下回報（`SanHsien/agent_skills` → Security → Report a vulnerability）。
