@@ -13,6 +13,6 @@
 | --- | --- | --- |
 | `README.md` / `README.en.md` | 調整／移動 | 上游英文 README 改名 `README.en.md`，新增繁中入口 `README.md` |
 | `.gitignore` | 微調 | 附加維護工具與報告檔忽略規則 |
-| `AGENTS.md`、`FORK.md`、`NOTICE.md`、`ROADMAP.md`、`SECURITY.md`、`REVIEW.md`、`docs/`、`tools/`、`tests_fork/`、`.cursor/`、`.github/` | 新增 | 艦隊標準維護骨架、Windows CI、CodeQL、Upstream check、Dependabot |
+| `AGENTS.md`、`FORK.md`、`NOTICE.md`、`ROADMAP.md`、`SECURITY.md`、`REVIEW.md`、`CODE_OF_CONDUCT.md`、`.gitattributes`、`.editorconfig`、`pyproject.toml`、`docs/`、`tools/`、`tests_fork/`、`.cursor/`、`.github/`（含 `ISSUE_TEMPLATE/config.yml` 與 `pull_request_template.md`） | 新增 | 艦隊標準維護骨架、分岔登記檢查與 Windows CI |
 
 上游原有的 `socratic-tutor/SKILL.md`、`CONTRIBUTING.md`、`LICENSE.md` 與 `.ocamlformat` 保持不變。

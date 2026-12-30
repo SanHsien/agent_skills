@@ -1,9 +1,11 @@
-# Divergence
+# 分岔登記表
 
-| 路徑 | 類型 | 原因 |
-| --- | --- | --- |
-| `README.md` / `README.en.md` | 調整／移動 | 上游英文 README 改名 `README.en.md`，新增繁中入口 `README.md` |
-| `.gitignore` | 擴充 | 忽略 Python 快取與維護工具報告檔 |
-| `AGENTS.md`、`FORK.md`、`NOTICE.md`、`ROADMAP.md`、`SECURITY.md`、`REVIEW.md`、`docs/`、`tools/`、`tests_fork/`、`.cursor/`、`.github/` | 新增 | 艦隊標準維護骨架、Windows CI、CodeQL、Upstream check、Dependabot |
+本檔登記本 fork（`SanHsien/agent_skills`）對**上游持有檔案**的每一筆修改——上游原本就有這個檔案，本 fork 動了它。新增的維護檔案（上游沒有對應版本）不算分岔，清單見 [`FORK.md`](../FORK.md)。
 
-`socratic-tutor/SKILL.md`、`CONTRIBUTING.md`、`LICENSE.md` 與 `.ocamlformat` 均未改動。
+本表由 [`tools/check_divergence.py`](../tools/check_divergence.py) 機器強制檢查（已接入 `tools/dev_check.ps1`、`ci.yml` 與 `upstream-check.yml`）：改動任何上游檔案必須在此補列，還原或與上游一致時移除該列，每列固定 5 欄。
+
+| 上游檔案 | 上游原狀 | 本 fork 狀態 | 為什麼分岔 | 跟進上游時怎麼處理 |
+| --- | --- | --- | --- | --- |
+| `.gitignore` | OCaml 建置產物忽略規則（`_build`、`*.install`、`*.merlin`、`_opam`）。 | 尾端新增 `# Fork maintenance` 區塊（`.venv/`、`.pytest_cache/`、`__pycache__/`、`*.py[cod]`、`upstream-review-report.md`、`dependency-freshness-report.md`）。 | 維護工具與測試會產生 Python 快取與報告檔，不應入版控。 | 上游新增忽略規則時合併在 fork 區塊之上，保留 `# Fork maintenance` 區塊。 |
+| `README.md` | 上游英文 README。 | 改寫為繁體中文入口，連至 `README.en.md`、`FORK.md`、`REVIEW.md` 與驗證指令。 | 公開入口統一為繁體中文，保留上游原文於 `README.en.md`。 | 上游改 `README.md` 時，新內容同步貼至 `README.en.md`，並視需要摘要更新繁中入口。 |
+| `README.en.md` | 不存在於此路徑；原文位於上游 `README.md`。 | 以 `git mv` 自上游 `README.md` 移入並保留原文（由 `RENAME_ALIASES` 追蹤）。 | 完整保留上游英文原文以便後續比對同步。 | 上游更新 `README.md` 時同步貼入本檔。 |
